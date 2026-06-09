@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derivadas Algebraicas</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 500px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #007bff; font-size: 24px; }
+        .formula { background: #e9ecef; padding: 10px; border-left: 5px solid #007bff; margin: 10px 0; font-family: monospace; }
+        button { background: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; width: 100%; }
+        button:hover { background: #0056b3; }
+        #resultado { margin-top: 15px; font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Derivadas Algebraicas</h1>
+        <p>Regla de la potencia: <code>d/dx [x^n] = n * x^(n-1)</code></p>
+        
+        <label for="potencia">Introduce el exponente (n):</label>
+        <input type="number" id="potencia" placeholder="Ej. 3" style="width: 100%; padding: 8px; margin: 10px 0;">
+        
+        <button onclick="calcularDerivada()">Derivar x^n</button>
+        
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcularDerivada() {
+            const n = parseFloat(document.getElementById('potencia').value);
+            if (isNaN(n)) {
+                document.getElementById('resultado').innerText = "Por favor, introduce un número.";
+                return;
+            }
+            if (n === 0) {
+                document.getElementById('resultado').innerText = "La derivada de una constante es: 0";
+                return;
+            }
+            const nuevoExponente = n - 1;
+            let textoResultado = `La derivada es: ${n}x`;
+            if (nuevoExponente !== 1 && nuevoExponente !== 0) {
+                textoResultado += `^${nuevoExponente}`;
+            } else if (nuevoExponente === 0) {
+                textoResultado = `La derivada es: ${n}`;
+            }
+            document.getElementById('resultado').innerText = textoResultado;
+        }
+    </script>
+</body>
+</html>
